@@ -20,9 +20,10 @@ COPY --from=client-builder /app/client/dist ./public
 COPY entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
 
-RUN mkdir -p /app/data && chown node:node /app/data
+# su-exec для переключения с root на node в entrypoint
+RUN apk add --no-cache su-exec && \
+    mkdir -p /app/data && chown node:node /app/data
 
 EXPOSE 3001
-USER node
 
 ENTRYPOINT ["/entrypoint.sh"]
