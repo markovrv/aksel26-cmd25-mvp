@@ -1,0 +1,16 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: doctur-assistant
+    ports:
+      - "26526:3001"
+    volumes:
+      - ./storage:/app/storage            # загрузки и результаты — наружу
+      - app_data:/app/data                # SQLite-база
+    env_file: ./server/.env
+    restart: unless-stopped
+
+volumes:
+  app_data:
