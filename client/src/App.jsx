@@ -196,14 +196,22 @@ export default function App() {
 			<main className="flex-1 px-6 py-12">
 				<div className="max-w-6xl mx-auto">
 					{/* Hero-секция */}
-					<div className="text-center mb-12">
-						<h1 className="text-3xl font-bold text-primary mb-4">
-							ИИ-проектировщик промышленных экскурсий
-						</h1>
-						<p className="text-lg text-muted max-w-2xl mx-auto">
-							Загрузите описание цеха — получите полный пакет документов по ГОСТ
-							Р 50681-2010 за 5 минут
-						</p>
+					<div
+						className="relative text-center mb-12 rounded-2xl overflow-hidden bg-cover bg-center"
+						style={{
+							backgroundImage: "url('/hero.png')",
+						}}
+					>
+						<div className="absolute inset-0 bg-gradient-to-b from-white/70 via-white/50 to-white/70" />
+						<div className="relative z-10 py-20 px-8">
+							<h1 className="text-4xl font-bold text-primary mb-4">
+								ИИ-проектировщик промышленных экскурсий
+							</h1>
+							<p className="text-lg text-muted max-w-2xl mx-auto">
+								Загрузите описание цеха — получите полный пакет документов по ГОСТ
+								Р 50681-2010 за 5 минут
+							</p>
+						</div>
 					</div>
 
 					{/* Форма */}
